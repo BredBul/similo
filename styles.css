@@ -1,0 +1,170 @@
+:root {
+  --textPrimary: rgba(7, 7, 7, 1);
+  --textPrimaryInverted: rgba(245, 247, 250, 1);
+  --bgOverlap: rgba(204, 214, 228, 0.8);
+  --textPrimaryDynamic: rgba(255, 255, 255, 1);
+  --layerFloor1: rgba(29, 32, 36, 1);
+  --ozonBlue: #005BFF;
+  --ozonMagneta: #F1117E;
+  --darkSpace: #001A34;
+  --greenGrass: #00BE6C;
+  --orangeStar: #FFA800;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  padding: 10px 10px 50px;
+  background-color: var(--bgOverlap);
+  min-height: 100vh;
+}
+body,
+button {
+  font-family: "Onest", sans-serif;
+  color: var(--textPrimary);
+}
+.container {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+.game-area {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.controls {
+  position: fixed;
+  padding: 10px;
+  width: 100%;
+  bottom: 10px;
+  border-radius: 4px;
+  background-color: var(--bgOverlap);
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  z-index: 10;
+}
+.round-control {
+  position: absolute;
+  left: 15px;
+  align-self: center;
+  flex: 25%;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--ozonBlue);
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+button:hover {
+  background-color: 0.1;
+}
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.card {
+  width: 100%;
+  aspect-ratio: 355/538;
+  border-radius: 8px;
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.card:hover {
+  transform: scale(1.025);
+}
+.card.selected {
+  border: 15px solid var(--ozonMagneta);
+  box-shadow: 0 0 7px var(--ozonBlue);
+}
+.card.show {
+  transform: scale(2);
+}
+.card.eliminated {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+.hidden-cards {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+.hidden-card {
+  width: 100%;
+  aspect-ratio: 355/538;
+  border-radius: 8px;
+  background-color: #ff5722;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+.round-info {
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+.host-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.clue-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.clue-card {
+  background-image: url('imgs/card-bg.png');
+  width: 100%;
+  aspect-ratio: 355/538;
+  border-radius: 8px;
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+}
+.table-area {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+.table-card {
+  width: auto;
+  height: 375px;
+  aspect-ratio: 355/538;
+  border-radius: 8px;
+  background-size: cover;
+}
+.message {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  text-align: center;
+  padding: 10px;
+  border-radius: 4px;
+  background-color: var(--layerFloor1);
+  color: var(--textPrimaryInverted);
+  display: none;
+}

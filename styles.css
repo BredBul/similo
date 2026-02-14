@@ -144,6 +144,9 @@ button:disabled {
   background-size: cover;
   background-position: center;
 }
+.clue-card.selected {
+  border: 15px solid var(--ozonMagneta);
+}
 .table-area {
   margin-top: 20px;
   display: flex;
